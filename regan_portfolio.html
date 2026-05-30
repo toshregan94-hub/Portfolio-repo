@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Regan Njeru — ML Engineer & Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #050810;
+    --surface: #0c1120;
+    --surface2: #111827;
+    --border: rgba(99,179,237,0.15);
+    --accent: #63b3ed;
+    --accent2: #f6ad55;
+    --accent3: #68d391;
+    --text: #e2e8f0;
+    --muted: #718096;
+    --glow: rgba(99,179,237,0.25);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--accent); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1px solid var(--accent); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+    opacity: 0.5;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.35;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(5,8,16,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.2rem;
+    color: var(--accent); letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-family: 'Space Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(99,179,237,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,179,237,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(99,179,237,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace; font-size: 0.72rem;
+    color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag::before { content: '> '; }
+  .hero-name {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: 0.92;
+    letter-spacing: -0.04em;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-sub {
+    font-family: 'DM Sans', sans-serif; font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted); margin-top: 1.5rem; max-width: 550px; line-height: 1.7;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    font-family: 'Space Mono', monospace; font-size: 0.78rem;
+    letter-spacing: 0.05em; text-decoration: none;
+    border-radius: 4px; transition: all 0.25s; cursor: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #050810; font-weight: 700;
+  }
+  .btn-primary:hover { background: #90cdf4; transform: translateY(-2px); box-shadow: 0 8px 30px var(--glow); }
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--text);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* STATS ROW */
+  .stats {
+    display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.2rem;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; position: relative; z-index: 1; }
+  .section-label {
+    font-family: 'Space Mono', monospace; font-size: 0.7rem;
+    color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-label::before { content: '// '; }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.03em;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  #about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { color: var(--muted); line-height: 1.9; font-size: 1.02rem; margin-bottom: 1.25rem; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .skill-chip {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 4px; padding: 0.6rem 1rem;
+    font-family: 'Space Mono', monospace; font-size: 0.72rem;
+    color: var(--accent); display: flex; align-items: center; gap: 0.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-chip:hover { border-color: var(--accent); transform: translateX(4px); }
+  .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); flex-shrink: 0; }
+
+  /* PROJECTS */
+  #projects { }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2rem; position: relative;
+    overflow: hidden; transition: border-color 0.3s, transform 0.3s;
+    cursor: none;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .project-tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem; border-radius: 3px; margin-bottom: 1.25rem;
+  }
+  .tag-ml { background: rgba(99,179,237,0.1); color: var(--accent); border: 1px solid rgba(99,179,237,0.2); }
+  .tag-cv { background: rgba(246,173,85,0.1); color: var(--accent2); border: 1px solid rgba(246,173,85,0.2); }
+  .tag-data { background: rgba(104,211,145,0.1); color: var(--accent3); border: 1px solid rgba(104,211,145,0.2); }
+  .tag-web { background: rgba(183,148,246,0.1); color: #b794f4; border: 1px solid rgba(183,148,246,0.2); }
+  .project-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.25rem;
+    margin-bottom: 0.75rem; letter-spacing: -0.02em;
+  }
+  .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.75; margin-bottom: 1.5rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .tech-badge {
+    font-family: 'Space Mono', monospace; font-size: 0.62rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--muted); padding: 0.2rem 0.5rem; border-radius: 3px;
+  }
+  .project-links { display: flex; gap: 1rem; }
+  .proj-link {
+    font-family: 'Space Mono', monospace; font-size: 0.7rem;
+    color: var(--accent); text-decoration: none; letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 0.35rem;
+    transition: gap 0.2s;
+  }
+  .proj-link:hover { gap: 0.6rem; }
+
+  /* EXPERIENCE / EDUCATION */
+  #education { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(180deg, var(--accent), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2.35rem; top: 0.4rem;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 12px var(--accent);
+  }
+  .timeline-date {
+    font-family: 'Space Mono', monospace; font-size: 0.68rem;
+    color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.4rem;
+  }
+  .timeline-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+  .timeline-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.75rem; }
+  .timeline-body { color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner p { color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; font-size: 1rem; }
+  .contact-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'Space Mono', monospace; font-size: 0.78rem;
+    color: var(--muted); text-decoration: none; letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    color: var(--muted); z-index: 1; position: relative;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* TERMINAL BADGE */
+  .terminal-badge {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.75rem 1.25rem;
+    font-family: 'Space Mono', monospace; font-size: 0.78rem;
+    color: var(--accent3); margin-top: 1.5rem;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .terminal-badge::before { content: '$'; color: var(--accent); margin-right: 0.2rem; }
+  .blink { animation: blink 1.2s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .stats { gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">RN_</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-tag">Machine Learning Engineer — Nairobi, Kenya</div>
+  <h1 class="hero-name">Regan<br/><span>Njeru.</span></h1>
+  <p class="hero-sub">I build intelligent systems that learn from data. Specialising in image generation, computer vision, and data-driven ML pipelines — where math meets meaningful output.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View Projects →</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+  <div class="terminal-badge">
+    python train.py --model diffusion --dataset image-net <span class="blink">█</span>
+  </div>
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">ML Projects</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Programming Languages</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">KCA</div>
+      <div class="stat-label">University, Nairobi</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Curious builder.<br/>Data-driven thinker.</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm <strong>Regan Njeru</strong>, a computing student at KCA University in Nairobi with a growing obsession with machine learning — particularly generative models and image synthesis. I believe the most interesting frontier in AI right now is teaching machines to see, interpret, and create visual information.</p>
+      <p>My academic foundation spans <strong>exploratory data analysis, linear algebra, statistics, and algorithm design</strong> — the mathematical backbone that separates engineers who understand ML from those who just import libraries. I've applied these in coursework involving R, ggplot2 visualisations, and real datasets.</p>
+      <p>I'm most energised by projects where data pipelines and model architecture decisions directly shape outcomes — and I'm building toward specialisation in <strong>diffusion models and latent space manipulation</strong>.</p>
+    </div>
+    <div class="reveal">
+      <div style="margin-bottom: 1rem; font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em;">Tech Stack</div>
+      <div class="skills-grid">
+        <div class="skill-chip"><span class="skill-dot"></span>Python</div>
+        <div class="skill-chip"><span class="skill-dot"></span>JavaScript</div>
+        <div class="skill-chip"><span class="skill-dot"></span>R / ggplot2</div>
+        <div class="skill-chip"><span class="skill-dot"></span>NumPy / Pandas</div>
+        <div class="skill-chip"><span class="skill-dot"></span>TensorFlow</div>
+        <div class="skill-chip"><span class="skill-dot"></span>Scikit-learn</div>
+        <div class="skill-chip"><span class="skill-dot"></span>SQL / DBMS</div>
+        <div class="skill-chip"><span class="skill-dot"></span>Git / GitHub</div>
+        <div class="skill-chip"><span class="skill-dot"></span>React.js</div>
+        <div class="skill-chip"><span class="skill-dot"></span>Linux / WSL</div>
+        <div class="skill-chip"><span class="skill-dot"></span>Matplotlib</div>
+        <div class="skill-chip"><span class="skill-dot"></span>REST APIs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="section-title">Work that matters.</div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-tag tag-cv">Computer Vision</div>
+      <div class="project-title">Neural Style Transfer Engine</div>
+      <p class="project-desc">An implementation of neural artistic style transfer using convolutional neural networks. Separates and recombines content and style representations from images to generate novel visual artwork — exploring the foundations of image generation.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">TensorFlow</span>
+        <span class="tech-badge">VGG-19</span>
+        <span class="tech-badge">NumPy</span>
+        <span class="tech-badge">PIL</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/toshregan94-hub" class="proj-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-tag tag-ml">Generative AI</div>
+      <div class="project-title">Latent Diffusion Playground</div>
+      <p class="project-desc">A research-oriented sandbox for experimenting with diffusion model fundamentals — forward/reverse noise processes, DDPM scheduling, and sampler tuning. Built to deeply understand how state-of-the-art image generators actually work from first principles.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">PyTorch</span>
+        <span class="tech-badge">DDPM</span>
+        <span class="tech-badge">Matplotlib</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/toshregan94-hub" class="proj-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-tag tag-data">Data Analysis</div>
+      <div class="project-title">Kenya Economic Data Explorer</div>
+      <p class="project-desc">An exploratory data analysis of Kenyan economic indicators using R and ggplot2. Detects outliers, computes correlation matrices, and produces publication-quality visualisations — applying statistical methods from DSA 1202 to real-world data.</p>
+      <div class="project-tech">
+        <span class="tech-badge">R</span>
+        <span class="tech-badge">ggplot2</span>
+        <span class="tech-badge">dplyr</span>
+        <span class="tech-badge">tidyr</span>
+        <span class="tech-badge">Statistics</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/toshregan94-hub" class="proj-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-tag tag-cv">Image Classification</div>
+      <div class="project-title">Skin Lesion Classifier</div>
+      <p class="project-desc">A CNN-based binary image classifier trained to distinguish between benign and malignant skin lesion images. Applies transfer learning from MobileNetV2 with fine-tuning, achieving strong validation accuracy on an open medical imaging dataset.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Keras</span>
+        <span class="tech-badge">MobileNetV2</span>
+        <span class="tech-badge">OpenCV</span>
+        <span class="tech-badge">Sklearn</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/toshregan94-hub" class="proj-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-tag tag-web">Full Stack</div>
+      <div class="project-title">Dynamic Product Dashboard</div>
+      <p class="project-desc">A React.js SPA featuring real-time product filtering, state management with useState and props drilling, and a component-based architecture. Built with Vite, CSS Modules, and full test coverage using Vitest and React Testing Library.</p>
+      <div class="project-tech">
+        <span class="tech-badge">React</span>
+        <span class="tech-badge">Vite</span>
+        <span class="tech-badge">CSS Modules</span>
+        <span class="tech-badge">Vitest</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/toshregan94-hub" class="proj-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-tag tag-data">ML Pipeline</div>
+      <div class="project-title">Image Dataset Preprocessing Pipeline</div>
+      <p class="project-desc">An automated pipeline for curating and preprocessing image datasets for model training — handles augmentation (flip, crop, rotate, colour jitter), normalisation, train/val/test splitting, and class imbalance correction via oversampling.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Albumentations</span>
+        <span class="tech-badge">Pandas</span>
+        <span class="tech-badge">PIL</span>
+        <span class="tech-badge">pathlib</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/toshregan94-hub" class="proj-link">GitHub →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION & BACKGROUND -->
+<section id="education">
+  <div class="section-label">Education & Background</div>
+  <div class="section-title">Where I've been<br/>building.</div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2022 — Present</div>
+      <div class="timeline-title">Bachelor of Science in Computing</div>
+      <div class="timeline-sub">KCA University — Nairobi, Kenya</div>
+      <div class="timeline-body">Coursework spanning software engineering, data structures & algorithms, exploratory data analysis, database management systems, linear algebra, computational thinking, and full-stack web development. Consistently applying academic theory to practical lab projects and real-world datasets.</div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2024</div>
+      <div class="timeline-title">Exploratory Data Analysis — DSA 1202</div>
+      <div class="timeline-sub">KCA University</div>
+      <div class="timeline-body">Statistical methods, data visualisation using R and ggplot2, correlation analysis, outlier detection, skewness/kurtosis, and descriptive statistics on real datasets. Foundation for understanding data as it feeds ML models.</div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2024</div>
+      <div class="timeline-title">Linear Algebra — MAT 1206</div>
+      <div class="timeline-sub">KCA University</div>
+      <div class="timeline-body">Eigenvalues, eigenvectors, vector spaces, and orthogonality — the mathematical backbone of dimensionality reduction, PCA, and the attention mechanisms inside transformer models.</div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2023 — 2024</div>
+      <div class="timeline-title">Self-Directed ML Study</div>
+      <div class="timeline-sub">Online resources, papers & projects</div>
+      <div class="timeline-body">Independent deep-dive into machine learning fundamentals: gradient descent, backpropagation, CNNs, and the mathematics of diffusion models. Hands-on experimentation through personal projects that bridge academic theory with working code.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-inner">
+    <div class="section-title">Let's build something<br/>remarkable.</div>
+    <p>I'm actively looking for opportunities to grow in machine learning and image generation. If you're building something at the frontier of generative AI and want a committed, fast-learning engineer — let's talk.</p>
+    <div class="contact-links">
+      <a href="mailto:regan@example.com" class="contact-link">✉ regan@email.com</a>
+      <a href="https://github.com/toshregan94-hub" class="contact-link" target="_blank">⌥ GitHub</a>
+      <a href="https://linkedin.com/in/regan-njeru" class="contact-link" target="_blank">in LinkedIn</a>
+    </div>
+    <div style="margin-top: 2.5rem;">
+      <a href="#" class="btn btn-primary">Download Resume →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Regan Njeru</span>
+  <span>Built with precision. Designed for impact.</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 60);
+  });
+  document.querySelectorAll('a, button, .project-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '56px'; ring.style.height = '56px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
